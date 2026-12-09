@@ -64,7 +64,7 @@
 
 		if (!list.length) {
 			$("list").innerHTML = '<div class="empty">No mod has joined yet. Hearthsworn, Hearthquill, Hearthframe, Hearthshop, ' +
-				"Hearthsong, Skyrim Songs and Thane Lord show up here in their versions with Hearthhub support.</div>";
+				"Hearthsong, Skyrim Songs, Thane Lord and Hearthwardrobe show up here in their versions with Hearthhub support.</div>";
 		} else {
 			U.sel = Math.max(0, Math.min(U.sel, list.length - 1));
 			let h = "";

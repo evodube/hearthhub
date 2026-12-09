@@ -94,7 +94,8 @@ namespace Menu
 			UI::SeparatorText("Mods in the launcher");
 			const auto all = Registry::All();
 			if (all.empty()) {
-				UI::TextWrapped("No mod has joined yet. Hearthsworn, Hearthquill, Hearthframe, Hearthshop, Hearthsong and Skyrim Songs join by themselves "
+				UI::TextWrapped("No mod has joined yet. Hearthsworn, Hearthquill, Hearthframe, Hearthshop, Hearthsong, Skyrim Songs, Thane Lord and "
+				                "Hearthwardrobe join by themselves "
 				                "in their versions with Hearthhub support.");
 			} else {
 				Hint("Ticked: in the launcher, and the mod's own key is switched off. Unticked: out of the launcher, its own key works again.");

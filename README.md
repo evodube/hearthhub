@@ -9,7 +9,8 @@ While a mod is in the launcher its own key is switched off; untick it in SKSE Me
 (Hearthhub > Settings) and its own key works again.
 
 Joined so far: Hearthsworn (guild ledger), Hearthquill (writing desk), Hearthframe (gallery), Hearthshop (ledger),
-Hearthsong (widget, cursor, settings), Skyrim Songs (take out your instrument).
+Hearthsong (widget, cursor, settings), Skyrim Songs (take out your instrument), Thane Lord (the rolls), Hearthwardrobe
+(wardrobe).
 
 ## Joining from another mod
 

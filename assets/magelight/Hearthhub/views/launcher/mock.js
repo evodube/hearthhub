@@ -4,6 +4,7 @@
 	const mods = [
 		{ name: "Hearthframe", entries: [{ id: "Hearthframe.Gallery", label: "Gallery", desc: "Your pictures (looking at a hung one: its menu)" }] },
 		{ name: "Hearthquill", entries: [{ id: "Hearthquill.Desk", label: "Writing desk", desc: "Write, bind, print and sell your books" }] },
+		{ name: "Hearthwardrobe", entries: [{ id: "Hearthwardrobe.Wardrobe", label: "Wardrobe", desc: "Outfits, wigs and hair colour for you and the people you look at" }] },
 		{ name: "Hearthshop", entries: [{ id: "Hearthshop.Ledger", label: "Shop ledger", desc: "Buy, run and furnish your shops; settings" }] },
 		{ name: "Hearthsong", entries: [
 			{ id: "Hearthsong.Widget", label: "Show / hide the widget", desc: "The music widget on screen, or out of the way", toggle: true },

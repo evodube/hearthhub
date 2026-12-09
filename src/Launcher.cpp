@@ -845,8 +845,8 @@ namespace Launcher
 			const float ry0 = y0 + headH + 4.0f * k;
 			if (RowCount() == 0) {
 				const char* l1 = "Mods that support Hearthhub show up here:";
-				const char* l2 = "Hearthsworn, Hearthquill, Hearthframe, Hearthshop,";
-				const char* l3 = "Hearthsong and Skyrim Songs, in their latest versions.";
+				const char* l2 = "Hearthsworn, Hearthquill, Hearthframe, Hearthshop, Hearthsong,";
+				const char* l3 = "Skyrim Songs, Thane Lord and Hearthwardrobe, in their latest versions.";
 				float       y = ry0 + (rowH - 3 * 20.0f * k) * 0.5f;
 				for (const char* l : { l1, l2, l3 }) {
 					const auto s = Size(g_f.text, l);
