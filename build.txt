@@ -1,0 +1,10 @@
+
+  CommonLibSSE.vcxproj -> D:\a\hearthhub\hearthhub\build\extern\CommonLibSSE-NG\Release\CommonLibSSE.lib
+  Launcher.cpp
+  Menu.cpp
+  Registry.cpp
+  WebUi.cpp
+  main.cpp
+  Generating Code...
+     Creating library D:/a/hearthhub/hearthhub/build/Release/Hearthhub.lib and object D:/a/hearthhub/hearthhub/build/Release/Hearthhub.exp
+  Hearthhub.vcxproj -> D:\a\hearthhub\hearthhub\build\Release\Hearthhub.dll
