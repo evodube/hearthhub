@@ -3,7 +3,9 @@
 One key for all of evodube's menus in Skyrim Special Edition (SE 1.5.97, AE 1.6.x and 1.7.x, Steam and GOG).
 
 Press **F3** (controller: hold **LB**, press **D-pad Up**) and a launcher lists every mod that has joined. Pick one and its
-menu opens. While a mod is in the launcher its own key is switched off; untick it in SKSE Menu Framework
+menu opens. With **Magelight UI** installed the launcher is a Magelight page in the Dear Diary
+look (`assets/magelight/Hearthhub/views/launcher`, previewable in a browser); without it, a simpler ImGui one is drawn.
+While a mod is in the launcher its own key is switched off; untick it in SKSE Menu Framework
 (Hearthhub > Settings) and its own key works again.
 
 Joined so far: Hearthsworn (guild ledger), Hearthquill (writing desk), Hearthframe (gallery), Hearthshop (ledger),

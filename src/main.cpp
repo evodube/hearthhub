@@ -16,6 +16,7 @@
 #include "Launcher.h"
 #include "Menu.h"
 #include "Registry.h"
+#include "WebUi.h"
 
 // One DLL for every version: CommonLibSSE-NG built for SE and AE, every game address from Address Library by ID, and the
 // plugin declared version-independent, so it loads on 1.5.97, every 1.6 release and 1.7, Steam and GOG.
@@ -171,6 +172,7 @@ namespace
 		case SKSE::MessagingInterface::kDataLoaded:
 			{
 				Menu::Register();
+				WebUi::Startup();  // the launcher's page in Magelight UI, if it's installed
 				const bool input = Launcher::InstallInput();
 				const bool frame = SafeInstallFrameHook();
 				auto*      sc = GameSwapChain();

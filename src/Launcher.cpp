@@ -4,6 +4,7 @@
 
 #include "Config.h"
 #include "Registry.h"
+#include "WebUi.h"
 
 #include <imgui.h>
 #include <imgui_impl_dx11.h>
@@ -134,6 +135,10 @@ namespace Launcher
 			if (Registry::Count() == 0) {
 				spdlog::info("{}: no mod has joined Hearthhub (the launcher opens empty, with a note)", a_how);
 			}
+			if (WebUi::Available()) {  // Magelight's page (Dear Diary); ImGui's only without it
+				WebUi::Open();
+				return;
+			}
 			Outermost();
 			ApplyOpen(true);
 		}
@@ -149,6 +154,10 @@ namespace Launcher
 			s_last = now;
 			if (g_open) {
 				Push({ Cmd::Close });
+				return;
+			}
+			if (WebUi::IsOpen()) {  // (the page closes on the key itself too, when it gets it)
+				WebUi::Close();
 				return;
 			}
 			// one of the mods' menus is up (and still lets us see keys): the key closes it, as its own key did

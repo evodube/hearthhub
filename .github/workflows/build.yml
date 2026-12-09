@@ -153,6 +153,8 @@ jobs:
           Copy-Item LICENSE.txt "$p/"
           Copy-Item assets/download/README.txt "$p/"
           Copy-Item include/HearthhubAPI.h "$p/"   # for other mod authors
+          # the launcher's page (used when Magelight UI is installed): the page and its fonts
+          Copy-Item -Recurse assets/magelight "$out/Data/Magelight"
 
       - name: Publish package to dist branch
         if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dist]')
