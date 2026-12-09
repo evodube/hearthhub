@@ -521,15 +521,10 @@ namespace Launcher
 			return (a_c & ~IM_COL32_A_MASK) | (a << IM_COL32_A_SHIFT);
 		}
 
-		ImU32 Rgb(std::uint32_t a_rgb, int a_a = 255)
-		{
-			return a_rgb ? IM_COL32((a_rgb >> 16) & 0xFF, (a_rgb >> 8) & 0xFF, a_rgb & 0xFF, a_a) : Alpha(kGold, a_a / 255.0f);
-		}
 
 		struct Fonts
 		{
 			ImFont* title = nullptr;   // Cinzel
-			ImFont* mono = nullptr;    // Cinzel, the medallions' letters
 			ImFont* name = nullptr;    // Inter SemiBold
 			ImFont* text = nullptr;    // Inter
 			float   k = 0.0f;          // the scale they were made for
@@ -683,7 +678,6 @@ namespace Launcher
 			auto& io = ImGui::GetIO();
 			io.Fonts->Clear();
 			g_f.title = AddFont("Cinzel-SemiBold.ttf", std::round(28.0f * a_k));
-			g_f.mono = AddFont("Cinzel-SemiBold.ttf", std::round(21.0f * a_k));
 			g_f.name = AddFont("Inter-SemiBold.ttf", std::round(19.0f * a_k));
 			g_f.text = AddFont("Inter-Regular.ttf", std::round(14.5f * a_k));
 			g_f.k = a_k;
@@ -737,16 +731,6 @@ namespace Launcher
 			Diamond(a_dl, ImVec2(mid, a_y + 0.5f * a_k), 3.5f * a_k, Alpha(kGold, 0.85f * a_a));
 		}
 
-		// a medallion: a dark coin with a ring in the mod's colour and its first letter
-		void Medallion(ImDrawList* a_dl, ImVec2 a_c, float a_r, std::uint32_t a_accent, const std::string& a_name, bool a_lit, float a_a)
-		{
-			a_dl->AddCircleFilled(a_c, a_r, Alpha(IM_COL32(30, 25, 19, 255), a_a), 40);
-			a_dl->AddCircle(a_c, a_r, Rgb(a_accent, static_cast<int>((a_lit ? 255 : 170) * a_a)), 40, 1.6f * g_f.k);
-			a_dl->AddCircle(a_c, a_r - 3.5f * g_f.k, Rgb(a_accent, static_cast<int>(60 * a_a)), 40, 1.0f * g_f.k);
-			char letter[2] = { a_name.empty() ? '?' : static_cast<char>(std::toupper(static_cast<unsigned char>(a_name[0]))), 0 };
-			const auto sz = Size(g_f.mono, letter);
-			Text(a_dl, g_f.mono, ImVec2(a_c.x - sz.x * 0.5f, a_c.y - sz.y * 0.52f), Rgb(a_accent, static_cast<int>(255 * a_a)), letter);
-		}
 
 		// ---------------------------------------------------------------- one frame of the launcher
 		void Frame(float a_dt)
@@ -803,7 +787,7 @@ namespace Launcher
 			// ---- the panel
 			const int   shown = std::min(std::max(RowCount(), 1), kMaxRows);
 			const float rowH = 66.0f * k, headH = 92.0f * k, footH = 46.0f * k, pad16 = 16.0f * k;
-			const float w = 500.0f * k;
+			const float w = 470.0f * k;
 			const float h = headH + shown * rowH + footH + 8.0f * k;
 			const float x0 = std::round((g_screenW - w) * 0.5f);
 			const float y0 = std::round((g_screenH - h) * 0.46f + (1.0f - a) * 14.0f * k);
@@ -899,14 +883,11 @@ namespace Launcher
 				for (int i = g_top; i < last; ++i) {
 					const float ry = ry0 + (i - g_top) * rowH;
 					const bool  lit = i == g_sel;
-					std::string name, desc, letterOf;
-					std::uint32_t accent = 0;
-					bool          more = false;
+					std::string name, desc;
+					bool        more = false;
 					if (g_page < 0) {
 						const auto& mod = g_mods[i];
 						name = mod.name;
-						letterOf = mod.name;
-						accent = mod.accent;
 						if (mod.entries.size() == 1) {
 							const auto& e = mod.entries.front();
 							desc = e.label != mod.name ? (e.description.empty() ? e.label : e.label + " \xE2\x80\x94 " + e.description) : e.description;
@@ -919,13 +900,9 @@ namespace Launcher
 					} else {
 						const auto& e = g_mods[g_page].entries[i];
 						name = e.label;
-						letterOf = e.label;
-						accent = e.accent ? e.accent : g_mods[g_page].accent;
 						desc = e.description;
 					}
-					const float mr = 21.0f * k;
-					Medallion(dl, ImVec2(x0 + pad16 + 12 * k + mr, ry + rowH * 0.5f), mr, accent, letterOf, lit, a);
-					const float tx = x0 + pad16 + 12 * k + 2 * mr + 16 * k;
+					const float tx = x0 + pad16 + 12 * k;  // (no icon: the text starts by the highlight's edge)
 					const float tw = x0 + w - tx - 56 * k;
 					const auto  ns = Size(g_f.name, name.c_str());
 					const float ty = desc.empty() ? ry + (rowH - ns.y) * 0.5f : ry + rowH * 0.5f - ns.y + 1 * k;
