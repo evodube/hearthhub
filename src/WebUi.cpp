@@ -3,6 +3,7 @@
 #include "WebUi.h"
 
 #include "Config.h"
+#include "GameCursor.h"
 #include "Registry.h"
 
 #include "magelight/MagelightUI_API.h"  // Magelight UI's public API (MIT, src/magelight/LICENSE-MagelightUI.txt)
@@ -274,6 +275,26 @@ namespace WebUi
 		g_api->RegisterJSListenerEx(g_view, "ui", &OnUi, nullptr);
 		if (Host(3111)) {
 			g_api->SetViewPrepaint(g_view, true);
+		}
+		// Hearthsworn's cursor: the one the game shows (a cursor mod's, read from its Interface\cursormenu.swf), else the
+		// drawing of the vanilla one the page ships (img/cursor.png); the I-beam stays over text
+		if (Host(3100) && g_api->QueryCapability("cursor") == 1) {
+			GameCursor::Found gc;
+			const bool        own = GameCursor::Read(gc);
+			ML::CursorDesc    cd{};
+			cd.size = sizeof(cd);
+			cd.hotspotX = own ? gc.hotX : 1.0f;
+			cd.hotspotY = own ? gc.hotY : 1.0f;
+			cd.height = own ? gc.height : 58.0f;
+			cd.pressShrink = true;
+			for (const auto state : { ML::kCursorArrow, ML::kCursorPointer }) {
+				cd.state = state;
+				cd.imagePath = !own ? "img/cursor.png" : state == ML::kCursorPointer ? gc.pointer.c_str() : gc.arrow.c_str();
+				if (const auto r = g_api->SetViewCursor(g_view, &cd); r != ML::Result::Ok) {
+					spdlog::info("Launcher page: the cursor wasn't set ({}): Magelight's arrow", g_api->GetLastErrorMessage(g_mod));
+					break;
+				}
+			}
 		}
 		// a controller types keys on the page: the d-pad and stick the arrows, A Enter, B Escape (back, or close)
 		if (Host(10600) && g_api->SetViewGamepad && g_api->QueryCapability("gamepad") == 1) {
