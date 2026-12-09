@@ -1,0 +1,104 @@
+/* Hearthhub - the launcher (Magelight UI page), in the Dear Diary look. GPL-3.0, see LICENSE.txt.
+   Fonts: Barlow Condensed (SIL OFL, ../../fonts/OFL-BarlowCondensed.txt). */
+@font-face { font-family: "Barlow Condensed"; font-weight: 300; src: url("../../fonts/BarlowCondensed-Light.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 400; src: url("../../fonts/BarlowCondensed-Regular.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; src: url("../../fonts/BarlowCondensed-Medium.ttf"); }
+
+:root {
+	--dd-text: #e7c8a6;  --dd-text-hi: #fbe3c6;  --dd-bright: #fff0dc;
+	--dd-muted: #b8987a; --dd-faint: #7d6756;
+	--dd-bronze: #8a6446; --dd-bronze-hi: #c4946a; --dd-bronze-lo: #6e5038; --dd-frame: #3b2b1f; --dd-well: #4a3626;
+	--dd-line: rgba(160, 118, 84, 0.28); --dd-line2: rgba(160, 118, 84, 0.55);
+	--dd-red: #8c1a12; --dd-red-hi: #b8281c; --dd-red-edge: #a0402c;
+	--dd-font: "Barlow Condensed", "Futura Condensed", "Arial Narrow", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; user-select: none; -webkit-user-select: none; }
+body { font-family: var(--dd-font); color: var(--dd-text); }
+button { font-family: inherit; }
+
+/* a soft dark vignette behind the page */
+#veil { position: fixed; inset: 0; opacity: 0; transition: opacity .16s ease;
+	background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,.28) 0%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.78) 100%); }
+body.shown #veil { opacity: 1; }
+
+/* a 1920 x 1080 stage, scaled to the screen (and the Size setting) */
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
+	display: flex; align-items: center; justify-content: center; }
+
+/* ---------------------------------------------------------------- the page */
+.dd-page { position: relative; width: 600px; margin-top: -40px; padding: 34px 42px 0;
+	background: radial-gradient(ellipse at 55% 35%, #1a1817 0%, #0f0e0e 55%, #080808 100%);
+	border: 1px solid var(--dd-frame); border-radius: 2px; color: var(--dd-text); font: 300 18px var(--dd-font);
+	box-shadow: 0 0 0 1px #000, inset 0 0 0 3px #000, inset 0 0 0 4px rgba(160,118,84,.32), 0 30px 80px rgba(0,0,0,.8);
+	opacity: 0; transform: translateY(10px) scale(.985); transition: opacity .16s ease, transform .18s ease; }
+body.shown .dd-page { opacity: 1; transform: none; }
+.dd-page::before { content: ""; position: absolute; inset: 3px; border: 1px solid rgba(160,118,84,.2); pointer-events: none; }
+
+/* bracket corners: a bronze L with a dark-red dot at the bend */
+.corner { position: absolute; width: 34px; height: 34px; pointer-events: none; }
+.corner path { fill: none; stroke: #9a7250; stroke-width: 1.6; }
+.corner circle { fill: #a3241a; }
+.corner.tl { left: 8px; top: 8px; }
+.corner.tr { right: 8px; top: 8px; transform: scaleX(-1); }
+.corner.bl { left: 8px; bottom: 8px; transform: scaleY(-1); }
+.corner.br { right: 8px; bottom: 8px; transform: scale(-1, -1); }
+
+header { text-align: center; }
+.dd-title { font: 400 40px/1 var(--dd-font); letter-spacing: .06em; text-transform: uppercase; color: var(--dd-text-hi); text-shadow: 0 2px 8px #000; }
+.dd-sub { margin-top: 8px; font: 300 17px var(--dd-font); color: var(--dd-muted); min-height: 21px; }
+
+/* a section head trailed by the knotted double bronze rule */
+.dd-head { display: flex; align-items: center; gap: 10px; margin: 22px 0 10px; font: 400 17px var(--dd-font); letter-spacing: .14em;
+	text-transform: uppercase; color: var(--dd-text-hi); }
+.dd-head::after { content: ""; flex: 1; height: 14px; background:
+	url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='14' viewBox='0 0 26 14'%3E%3Cg fill='none' stroke='%238a6446' stroke-width='1.4'%3E%3Cpath d='M2 2 L9 7 L2 12 M8 2 L15 7 L8 12'/%3E%3Cpath d='M2 2 Q6 7 2 12' opacity='.7'/%3E%3Ccircle cx='15.5' cy='7' r='1.6'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 26px 14px no-repeat,
+	linear-gradient(#8a6446,#8a6446) 24px 5px / calc(100% - 24px) 1px no-repeat,
+	linear-gradient(#8a6446,#8a6446) 24px 8px / calc(100% - 24px) 1px no-repeat; }
+
+/* ---------------------------------------------------------------- the rows */
+.list { max-height: 518px; overflow-y: auto; margin: 0 -10px; padding: 2px 10px; }
+.row { position: relative; display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 10px 14px 10px 34px;
+	border: 1px solid transparent; border-radius: 2px; cursor: pointer; }
+.row + .row::before { content: ""; position: absolute; left: 34px; right: 14px; top: -1px; height: 1px; background: var(--dd-line); }
+.row.sel::before, .row.sel + .row::before { opacity: 0; }
+.row .txt { flex: 1; min-width: 0; }
+.row .t { font: 400 22px/1.15 var(--dd-font); letter-spacing: .04em; text-transform: uppercase; color: var(--dd-text);
+	white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .s { margin-top: 3px; font: 300 17px/1.2 var(--dd-font); color: var(--dd-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .more { width: 12px; height: 12px; border: solid var(--dd-bronze); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); margin-right: 6px; }
+
+/* the chosen row: a bronze outline, a warm wash, the red diamond */
+.row.sel { background: linear-gradient(90deg, rgba(140,26,18,.22), rgba(255,220,180,.03) 60%); border-color: rgba(196,148,106,.7); }
+.row.sel .t { color: var(--dd-bright); text-shadow: 0 0 10px rgba(255,220,180,.2); }
+.row.sel .s { color: var(--dd-text); }
+.row.sel .more { border-color: var(--dd-bronze-hi); }
+.row .mark { position: absolute; left: 12px; top: 50%; width: 9px; height: 9px; margin-top: -5px; transform: rotate(45deg); }
+.row.sel .mark { background: var(--dd-red-hi); box-shadow: -4px 4px 0 -1px #5e120c; }
+
+.dd-key { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 7px;
+	border: 1px solid var(--dd-bronze); border-radius: 5px; font: 400 14px var(--dd-font); letter-spacing: .04em;
+	text-transform: uppercase; color: var(--dd-text); }
+.row .dd-key { color: var(--dd-muted); border-color: var(--dd-bronze-lo); }
+.row.sel .dd-key { color: var(--dd-text-hi); border-color: var(--dd-bronze-hi); }
+
+.empty { padding: 18px 10px 24px; text-align: center; font: 300 18px/1.45 var(--dd-font); color: var(--dd-muted); }
+
+/* ---------------------------------------------------------------- back, and the hints along the bottom */
+.back { position: absolute; left: 30px; top: 30px; display: none; align-items: center; gap: 8px; height: 30px; padding: 0 6px;
+	background: none; border: 0; font: 400 15px var(--dd-font); letter-spacing: .08em; text-transform: uppercase; color: var(--dd-muted); cursor: pointer; }
+.back:hover { color: var(--dd-bright); }
+.back:hover .dd-key { border-color: var(--dd-bronze-hi); }
+body.sub .back { display: inline-flex; }
+
+footer { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px; margin: 18px -42px 0; padding: 14px 20px 18px;
+	border-top: 1px solid var(--dd-line); }
+footer .h { display: inline-flex; align-items: center; gap: 8px; font: 400 14px var(--dd-font); letter-spacing: .1em;
+	text-transform: uppercase; color: var(--dd-faint); }
+footer .h .dd-key { color: var(--dd-muted); border-color: var(--dd-bronze-lo); }
+footer .h .or { margin: 0 -4px; color: var(--dd-faint); }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,.5); border: 1px solid rgba(160,118,84,.25); }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#a3301c,#6e1a10); }

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hearthhub</title>
+<!-- Hearthhub - one key for all of evodube's menus. GPL-3.0 (LICENSE.txt).
+     The launcher, drawn by Magelight UI in the Dear Diary look. Hearthhub.dll sends the joined mods with
+     window.hhState(json) and window.hhOpen('1'/'0'); the page answers with magelight.send('ui', {pick: id} / {close: 1})
+     (see src/WebUi.cpp). Opened in a browser, mock.js fills it in for a preview. -->
+<link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+<div id="veil"></div>
+<div id="stage">
+	<div class="dd-page" id="page">
+		<svg class="corner tl" viewBox="0 0 34 34"><path d="M2 32 V2 H32" /><circle cx="2" cy="2" r="2.6" /></svg>
+		<svg class="corner tr" viewBox="0 0 34 34"><path d="M2 32 V2 H32" /><circle cx="2" cy="2" r="2.6" /></svg>
+		<svg class="corner bl" viewBox="0 0 34 34"><path d="M2 32 V2 H32" /><circle cx="2" cy="2" r="2.6" /></svg>
+		<svg class="corner br" viewBox="0 0 34 34"><path d="M2 32 V2 H32" /><circle cx="2" cy="2" r="2.6" /></svg>
+		<button class="back" id="back" data-ml-sound="cancel"><span class="dd-key">Esc</span>Back</button>
+		<header>
+			<div class="dd-title" id="title">Hearthhub</div>
+			<div class="dd-sub" id="sub"></div>
+		</header>
+		<div class="dd-head" id="head">Your mods</div>
+		<div class="list" id="list"></div>
+		<footer id="hints"></footer>
+	</div>
+</div>
+<script src="launcher.js"></script>
+</body>
+</html>
